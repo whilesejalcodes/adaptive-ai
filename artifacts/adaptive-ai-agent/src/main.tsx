@@ -1,5 +1,8 @@
 import { createRoot } from 'react-dom/client';
-import { setAuthTokenGetter } from '@workspace/api-client-react';
+import {
+  setBaseUrl,
+  setAuthTokenGetter,
+} from '@workspace/api-client-react';
 
 import { ErrorBoundary } from '@/components/error-boundary';
 
@@ -33,6 +36,7 @@ async function bootstrap() {
       import('@/components/auth-provider'),
       import('@/lib/firebase'),
     ]);
+    setBaseUrl("https://adaptive-ai-api.onrender.com");
     setAuthTokenGetter(() => firebaseAuth.currentUser?.getIdToken() ?? null);
     root.render(
       <ErrorBoundary>
