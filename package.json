@@ -1,0 +1,26 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@10.26.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "preinstall": "node scripts/check-package-manager.mjs",
+    "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "dev:api": "node scripts/local-dev.mjs api",
+    "dev:web": "node scripts/local-dev.mjs web",
+    "build:api": "node scripts/local-dev.mjs build-api",
+    "build:web": "node scripts/local-dev.mjs build-web",
+    "serve:web": "node scripts/local-dev.mjs serve-web",
+    "check:phase9": "pnpm --filter @workspace/scripts run check:phase9",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.9.6",
+    "typescript": "~5.9.3"
+  }
+}
